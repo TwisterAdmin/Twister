@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stuard.eu - Live Video Dating & Adult Connections</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'twister-pink': '#ff6b9d',
+                        'twister-purple': '#a855f7',
+                        'twister-blue': '#3b82f6',
+                        'twister-green': '#10b981',
+                        'twister-yellow': '#f59e0b',
+                        'twister-red': '#ef4444'
+                    },
+                    animation: {
+                        'rainbow': 'rainbow 3s ease-in-out infinite',
+                        'float': 'float 3s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'wiggle': 'wiggle 1s ease-in-out infinite',
+                        'bounce-slow': 'bounce 2s infinite'
+                    },
+                    keyframes: {
+                        rainbow: {
+                            '0%, 100%': { 'background-position': '0% 50%' },
+                            '50%': { 'background-position': '100% 50%' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        },
+                        wiggle: {
+                            '0%, 100%': { transform: 'rotate(-3deg)' },
+                            '50%': { transform: 'rotate(3deg)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .rainbow-text {
+            background: linear-gradient(45deg, #ff6b9d, #a855f7, #3b82f6, #10b981, #f59e0b, #ef4444);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: rainbow 3s ease-in-out infinite;
+        }
+        
+        .rainbow-bg {
+            background: linear-gradient(45deg, #ff6b9d, #a855f7, #3b82f6, #10b981, #f59e0b, #ef4444);
+            background-size: 400% 400%;
+            animation: rainbow 3s ease-in-out infinite;
+        }
+        
+        .glass-effect {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ff6b9d;
+            animation: confetti-fall 3s linear infinite;
+        }
+        
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+        
+        .hover-confetti:hover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 6px;
+            height: 6px;
+            background: #ff6b9d;
+            border-radius: 50%;
+            animation: confetti-burst 0.6s ease-out;
+        }
+        
+        @keyframes confetti-burst {
+            0% { transform: translate(-50%, 0) scale(0); opacity: 1; }
+            100% { transform: translate(-50%, -20px) scale(1); opacity: 0; }
+        }
+        
+        .floating-hearts {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .floating-hearts::before {
+            content: '💕';
+            position: absolute;
+            top: 20%;
+            left: 10%;
+            font-size: 20px;
+            animation: float 4s ease-in-out infinite;
+            opacity: 0.7;
+        }
+        
+        .floating-hearts::after {
+            content: '⭐';
+            position: absolute;
+            top: 60%;
+            right: 15%;
+            font-size: 16px;
+            animation: float 3s ease-in-out infinite reverse;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 min-h-screen">
+    <!-- Header -->
+    <header class="relative z-50 bg-white/80 backdrop-blur-md border-b border-pink-200 sticky top-0">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Twister Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="relative">
+                        <div class="w-12 h-12 rainbow-bg rounded-full flex items-center justify-center animate-pulse-slow">
+                            <span class="text-white font-bold text-xl">S</span>
+                        </div>
+                        <div class="absolute -top-1 -right-1 text-pink-500 animate-bounce-slow">💕</div>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold rainbow-text">Stuard.eu</h1>
+                        <p class="text-sm text-gray-600">Live Video Dating</p>
+                    </div>
+                </div>
+                
+                <!-- Navigation -->
+                <nav class="hidden md:flex items-center space-x-6">
+                    <a href="#dating" class="text-gray-700 hover:text-pink-500 transition-colors font-medium">Dating</a>
+                    <a href="#twister" class="text-gray-700 hover:text-purple-500 transition-colors font-medium">Twister Play</a>
+                    <a href="#communities" class="text-gray-700 hover:text-blue-500 transition-colors font-medium">Communities</a>
+                    <button class="bg-gradient-to-r from-pink-500 to-purple-500 text-white px-6 py-2 rounded-full hover:from-pink-600 hover:to-purple-600 transition-all transform hover:scale-105 hover-confetti">
+                        Join Now
+                    </button>
+                </nav>
+                
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden p-2 text-gray-600 hover:text-pink-500">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative py-20 overflow-hidden floating-hearts">
+        <div class="container mx-auto px-4 text-center">
+            <!-- Main Logo Display -->
+            <div class="mb-8 flex justify-center">
+                <div class="relative">
+                    <div class="w-24 h-24 rainbow-bg rounded-full flex items-center justify-center animate-pulse-slow shadow-2xl">
+                        <span class="text-white font-bold text-4xl">S</span>
+                    </div>
+                    <div class="absolute -top-2 -right-2 text-2xl animate-wiggle">💕</div>
+                    <div class="absolute -bottom-2 -left-2 text-xl animate-bounce-slow">⭐</div>
+                    <div class="absolute top-0 right-0 text-lg animate-float">✨</div>
+                </div>
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl font-bold mb-6">
+                <span class="rainbow-text">Live Video Dating</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-700 mb-8 max-w-3xl mx-auto">
+                Connect instantly with <span class="text-pink-500 font-semibold">live video</span> and 
+                <span class="text-purple-500 font-semibold">real-time audio</span>. 
+                No fake photos, just authentic connections! 💕
+            </p>
+            
+            <!-- Hero CTAs -->
+            <div class="flex flex-col md:flex-row gap-4 justify-center items-center mb-12">
+                <button class="bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 text-white px-8 py-4 rounded-full text-lg font-semibold hover:shadow-2xl transition-all transform hover:scale-105 hover-confetti animate-pulse-slow">
+                    🎥 Start Live Dating FREE
+                </button>
+                <button class="bg-gradient-to-r from-purple-600 via-pink-600 to-red-500 text-white px-8 py-4 rounded-full text-lg font-semibold hover:shadow-2xl transition-all transform hover:scale-105 hover-confetti">
+                    🎪 Explore Twister Play (18+)
+                </button>
+            </div>
+            
+            <!-- Feature Highlights -->
+            <div class="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                <div class="glass-effect rounded-2xl p-6 hover:shadow-xl transition-all transform hover:scale-105">
+                    <div class="text-4xl mb-4 animate-bounce-slow">🎥</div>
+                    <h3 class="text-xl font-bold text-pink-600 mb-2">Live Video Swipe</h3>
+                    <p class="text-gray-600">Real-time video streams, no fake photos. See who you're matching with instantly!</p>
+                </div>
+                <div class="glass-effect rounded-2xl p-6 hover:shadow-xl transition-all transform hover:scale-105">
+                    <div class="text-4xl mb-4 animate-wiggle">🎪</div>
+                    <h3 class="text-xl font-bold text-purple-600 mb-2">Twister Sessions</h3>
+                    <p class="text-gray-600">Interactive games, truth/dare, and thrilling adult experiences for verified users.</p>
+                </div>
+                <div class="glass-effect rounded-2xl p-6 hover:shadow-xl transition-all transform hover:scale-105">
+                    <div class="text-4xl mb-4 animate-float">🏘️</div>
+                    <h3 class="text-xl font-bold text-blue-600 mb-2">Communities</h3>
+                    <p class="text-gray-600">Join themed groups, support communities, and connect with like-minded people.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Floating Elements -->
+        <div class="absolute top-20 left-10 text-2xl animate-float opacity-60">💕</div>
+        <div class="absolute top-40 right-20 text-xl animate-bounce-slow opacity-50">⭐</div>
+        <div class="absolute bottom-20 left-20 text-lg animate-wiggle opacity-40">✨</div>
+        <div class="absolute bottom-40 right-10 text-2xl animate-float opacity-60">💖</div>
+    </section>
+
+    <!-- Twister Dating Section -->
+    <section id="dating" class="py-20 bg-gradient-to-r from-pink-100 via-purple-100 to-blue-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold rainbow-text mb-6">Twister Dating</h2>
+                <p class="text-xl text-gray-700 max-w-3xl mx-auto">
+                    Experience dating like never before with live video interactions and real-time connections! 🎥💕
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div class="glass-effect rounded-2xl p-6 hover:shadow-xl transition-all">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-r from-pink-500 to-purple-500 rounded-full flex items-center justify-center mr-4">
+                                <span class="text-white text-xl">🎥</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-pink-600">Live Video Swipe</h3>
+                        </div>
+                        <p class="text-gray-600">Camera and microphone required. Swipe based on real-time video streams, not uploaded photos!</p>
+                    </div>
+                    
+                    <div class="glass-effect rounded-2xl p-6 hover:shadow-xl transition-all">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full flex items-center justify-center mr-4">
+                                <span class="text-white text-xl">⏰</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-purple-600">60 Free Minutes Daily</h3>
+                        </div>
+                        <p class="text-gray-600">Get 60 minutes of free video calls every day. Perfect for meaningful connections!</p>
+                    </div>
+                    
+                    <div class="glass-effect rounded-2xl p-6 hover:shadow-xl transition-all">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-green-500 rounded-full flex items-center justify-center mr-4">
+                                <span class="text-white text-xl">🛡️</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-blue-600">Safe & Encrypted</h3>
+                        </div>
+                        <p class="text-gray-600">All video streams are encrypted. No recording by default. Your privacy is our priority!</p>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="glass-effect rounded-3xl p-8 text-center">
+                        <div class="w-32 h-32 rainbow-bg rounded-full mx-auto mb-6 flex items-center justify-center animate-pulse-slow">
+                            <span class="text-white text-4xl">📱</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Ready to Start?</h3>
+                        <p class="text-gray-600 mb-6">Enable your camera and microphone to begin live video dating!</p>
+                        <button class="bg-gradient-to-r from-pink-500 to-purple-500 text-white px-8 py-4 rounded-full text-lg font-semibold hover:shadow-2xl transition-all transform hover:scale-105 hover-confetti w-full">
+                            🎥 Enable Camera & Start Dating
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Twister Play Section -->
+    <section id="twister" class="py-20 bg-gradient-to-r from-purple-900 via-pink-900 to-red-900 text-white relative overflow-hidden">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <div class="flex justify-center mb-6">
+                    <div class="w-16 h-16 bg-gradient-to-r from-pink-400 to-purple-400 rounded-full flex items-center justify-center animate-wiggle">
+                        <span class="text-2xl">🎪</span>
+                    </div>
+                </div>
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                    <span class="bg-gradient-to-r from-pink-400 via-purple-400 to-blue-400 bg-clip-text text-transparent">
+                        Twister Play
+                    </span>
+                </h2>
+                <div class="bg-red-500 text-white px-4 py-2 rounded-full inline-block mb-4 animate-pulse-slow">
+                    🔞 18+ VERIFIED USERS ONLY
+                </div>
+                <p class="text-xl text-pink-200 max-w-3xl mx-auto">
+                    Interactive games, truth/dare sessions, and thrilling adult experiences with verified performers! 🎭✨
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-effect rounded-2xl p-6 hover:shadow-2xl transition-all transform hover:scale-105 border border-pink-400/30">
+                    <div class="text-4xl mb-4 text-center animate-bounce-slow">🎮</div>
+                    <h3 class="text-xl font-bold text-pink-400 mb-3 text-center">Interactive Games</h3>
+                    <ul class="space-y-2 text-pink-200">
+                        <li>• Truth or Dare sessions</li>
+                        <li>• Compatibility games</li>
+                        <li>• Custom activities</li>
+                        <li>• Couple challenges</li>
+                    </ul>
+                </div>
+                
+                <div class="glass-effect rounded-2xl p-6 hover:shadow-2xl transition-all transform hover:scale-105 border border-purple-400/30">
+                    <div class="text-4xl mb-4 text-center animate-wiggle">🎭</div>
+                    <h3 class="text-xl font-bold text-purple-400 mb-3 text-center">Host & Perform</h3>
+                    <ul class="space-y-2 text-purple-200">
+                        <li>• Host your own sessions</li>
+                        <li>• Earn 70% revenue share</li>
+                        <li>• Build your audience</li>
+                        <li>• Collaborate with others</li>
+                    </ul>
+                </div>
+                
+                <div class="glass-effect rounded-2xl p-6 hover:shadow-2xl transition-all transform hover:scale-105 border border-blue-400/30">
+                    <div class="text-4xl mb-4 text-center animate-float">🎁</div>
+                    <h3 class="text-xl font-bold text-blue-400 mb-3 text-center">Gifts & Rewards</h3>
+                    <ul class="space-y-2 text-blue-200">
+                        <li>• Virtual gifts system</li>
+                        <li>• Premium badges</li>
+                        <li>• Surprise rewards</li>
+                        <li>• Achievement unlocks</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="bg-gradient-to-r from-pink-500 via-purple-500 to-red-500 text-white px-12 py-4 rounded-full text-xl font-bold hover:shadow-2xl transition-all transform hover:scale-105 hover-confetti animate-pulse-slow">
+                    🔞 Verify Age & Enter Twister Play
+                </button>
+                <p class="text-pink-300 mt-4 text-sm">Age verification required • 24/7 moderated • Secure payments</p>
+            </div>
+        </div>
+        
+        <!-- Background Elements -->
+        <div class="absolute top-10 left-10 text-3xl animate-float opacity-30">🎪</div>
+        <div class="absolute top-20 right-20 text-2xl animate-bounce-slow opacity-20">🎭</div>
+        <div class="absolute bottom-20 left-20 text-xl animate-wiggle opacity-25">✨</div>
+    </section>
+
+    <!-- Communities Section -->
+    <section id="communities" class="py-20 bg-gradient-to-r from-blue-100 via-green-100 to-yellow-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold rainbow-text mb-6">Communities & Connections</h2>
+                <p class="text-xl text-gray-700 max-w-3xl mx-auto">
+                    Join vibrant communities, find support, and connect with people who share your interests! 🏘️💫
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Friendship Community -->
+                <div class="glass-effect rounded-2xl p-6 hover:shadow-xl transition-all transform hover:scale-105 border-l-4 border-blue-500">
+                    <div class="text-3xl mb-4 animate-bounce-slow">👥</div>
+                    <h3 class="text-lg font-bold text-blue-600 mb-2">Friendship & Social</h3>
+                    <p class="text-gray-600 text-sm mb-4">Group activities, forums, chat rooms, and video hangouts.</p>
+                    <div class="flex items-center text-xs text-blue-500">
+                        <span class="w-2 h-2 bg-green-500 rounded-full mr-2"></span>
+                        All Ages Welcome
+                    </div>
+                </div>
+                
+                <!-- Mental Health Community -->
+                <div class="glass-effect rounded-2xl p-6 hover:shadow-xl transition-all transform hover:scale-105 border-l-4 border-green-500">
+                    <div class="text-3xl mb-4 animate-float">🤗</div>
+                    <h3 class="text-lg font-bold text-green-600 mb-2">Mental Health Support</h3>
+                    <p class="text-gray-600 text-sm mb-4">Anonymous support groups for depression, anxiety, and loneliness.</p>
+                    <div class="flex items-center text-xs text-green-500">
+                        <span class="w-2 h-2 bg-green-500 rounded-full mr-2"></span>
+                        24/7 Moderated
+                    </div>
+                </div>
+                
+                <!-- Themed Interests Community -->
+                <div class="glass-effect rounded-2xl p-6 hover:shadow-xl transition-all transform hover:scale-105 border-l-4 border-purple-500">
+                    <div class="text-3xl mb-4 animate-wiggle">🎨</div>
+                    <h3 class="text-lg font-bold text-purple-600 mb-2">Themed Interests</h3>
+                    <p class="text-gray-600 text-sm mb-4">Safe spaces for specific interests, kinks, and fetishes.</p>
+                    <div class="flex items-center text-xs text-red-500">
+                        <span class="w-2 h-2 bg-red-500 rounded-full mr-2"></span>
+                        18+ Age Verified
+                    </div>
+                </div>
+                
+                <!-- Casual Connections Community -->
+                <div class="glass-effect rounded-2xl p-6 hover:shadow-xl transition-all transform hover:scale-105 border-l-4 border-pink-500">
+                    <div class="text-3xl mb-4 animate-bounce-slow">💕</div>
+                    <h3 class="text-lg font-bold text-pink-600 mb-2">Casual Connections</h3>
+                    <p class="text-gray-600 text-sm mb-4">Hookups and no-strings-attached dating with verified users.</p>
+                    <div class="flex items-center text-xs text-red-500">
+                        <span class="w-2 h-2 bg-red-500 rounded-full mr-2"></span>
+                        18+ Private Rooms
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Community Features -->
+            <div class="mt-16 grid md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full mx-auto mb-4 flex items-center justify-center animate-pulse-slow">
+                        <span class="text-white text-2xl">🏆</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-600 mb-2">Achievements & Badges</h3>
+                    <p class="text-gray-600">Earn badges for participation, helping others, and community engagement!</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-blue-500 rounded-full mx-auto mb-4 flex items-center justify-center animate-pulse-slow">
+                        <span class="text-white text-2xl">🎮</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-green-600 mb-2">Mini-Games</h3>
+                    <p class="text-gray-600">Compatibility quizzes, draw & guess, music matching, and more fun activities!</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full mx-auto mb-4 flex items-center justify-center animate-pulse-slow">
+                        <span class="text-white text-2xl">🤖</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-purple-600 mb-2">AI Recommendations</h3>
+                    <p class="text-gray-600">Smart suggestions for matches, communities, and Twister sessions based on your activity!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="py-20 bg-gradient-to-r from-pink-600 via-purple-600 to-blue-600 text-white relative overflow-hidden">
+        <div class="container mx-auto px-4 text-center">
+            <div class="mb-8">
+                <div class="w-20 h-20 bg-white/20 rounded-full mx-auto mb-6 flex items-center justify-center animate-pulse-slow">
+                    <span class="text-3xl">🚀</span>
+                </div>
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">Ready to Connect?</h2>
+                <p class="text-xl text-pink-200 max-w-2xl mx-auto mb-8">
+                    Join thousands of users already connecting through live video dating, Twister experiences, and supportive communities!
+                </p>
+            </div>
+            
+            <div class="flex flex-col md:flex-row gap-4 justify-center items-center mb-8">
+                <button class="bg-white text-purple-600 px-8 py-4 rounded-full text-lg font-bold hover:shadow-2xl transition-all transform hover:scale-105 hover-confetti">
+                    🎥 Start Free Dating Now
+                </button>
+                <button class="bg-gradient-to-r from-yellow-400 to-orange-500 text-white px-8 py-4 rounded-full text-lg font-bold hover:shadow-2xl transition-all transform hover:scale-105 hover-confetti">
+                    🎪 Explore Twister Play (18+)
+                </button>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6 max-w-3xl mx-auto text-sm">
+                <div class="flex items-center justify-center">
+                    <span class="text-green-400 mr-2">✓</span>
+                    <span>100% Live Video Interactions</span>
+                </div>
+                <div class="flex items-center justify-center">
+                    <span class="text-green-400 mr-2">✓</span>
+                    <span>60 Free Minutes Daily</span>
+                </div>
+                <div class="flex items-center justify-center">
+                    <span class="text-green-400 mr-2">✓</span>
+                    <span>Safe & Encrypted</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Background Elements -->
+        <div class="absolute top-10 left-10 text-4xl animate-float opacity-20">💕</div>
+        <div class="absolute top-20 right-20 text-3xl animate-bounce-slow opacity-15">⭐</div>
+        <div class="absolute bottom-20 left-20 text-2xl animate-wiggle opacity-25">✨</div>
+        <div class="absolute bottom-10 right-10 text-4xl animate-float opacity-20">🎪</div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Logo & Description -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 rainbow-bg rounded-full flex items-center justify-center animate-pulse-slow">
+                            <span class="text-white font-bold">S</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold rainbow-text">Stuard.eu</h3>
+                            <p class="text-gray-400 text-sm">Live Video Dating Platform</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        Connect authentically through live video dating, interactive Twister experiences, and supportive communities. 
+                        Your privacy and safety are our top priorities.
+                    </p>
+                    <div class="flex space-x-4">
+                        <span class="text-2xl animate-bounce-slow">💕</span>
+                        <span class="text-2xl animate-wiggle">⭐</span>
+                        <span class="text-2xl animate-float">✨</span>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-pink-400">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#dating" class="text-gray-400 hover:text-pink-400 transition-colors">Live Dating</a></li>
+                        <li><a href="#twister" class="text-gray-400 hover:text-purple-400 transition-colors">Twister Play (18+)</a></li>
+                        <li><a href="#communities" class="text-gray-400 hover:text-blue-400 transition-colors">Communities</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-green-400 transition-colors">Safety Center</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Support -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-purple-400">Support</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-pink-400 transition-colors">Help Center</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-purple-400 transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-blue-400 transition-colors">Terms of Service</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-green-400 transition-colors">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p class="text-gray-400">
+                    © 2024 Stuard.eu - Live Video Dating Platform. All rights reserved. 
+                    <span class="text-pink-400">Made with 💕</span>
+                </p>
+                <p class="text-gray-500 text-sm mt-2">
+                    🔞 Adult content available for verified users only • 24/7 moderated • Secure & encrypted
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Interactive Effects -->
+    <script>
+        // Add confetti effect on button clicks
+        document.querySelectorAll('.hover-confetti').forEach(button => {
+            button.addEventListener('click', function(e) {
+                createConfetti(e.target);
+            });
+        });
+
+        function createConfetti(element) {
+            const colors = ['#ff6b9d', '#a855f7', '#3b82f6', '#10b981', '#f59e0b', '#ef4444'];
+            const rect = element.getBoundingClientRect();
+            
+            for (let i = 0; i < 10; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = rect.left + rect.width / 2 + 'px';
+                confetti.style.top = rect.top + 'px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 0.3 + 's';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => {
+                    confetti.remove();
+                }, 3000);
+            }
+        }
+
+        // Simulate live user count
+        function updateLiveCount() {
+            const count = Math.floor(Math.random() * 1000) + 2500;
+            const elements = document.querySelectorAll('.live-count');
+            elements.forEach(el => {
+                if (el) el.textContent = count.toLocaleString();
+            });
+        }
+        
+        updateLiveCount();
+        setInterval(updateLiveCount, 5000);
+
+        // Add smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
